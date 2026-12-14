@@ -143,6 +143,8 @@ These are the details behind the questions of stage 1. Offer the defaults; do no
 4. **Correctness.** The defaults (at most 20% mismatching steps per token stream, each mismatching token among the
    reference's top 100 choices, at most 10% overall) accept the numerical near-ties of a correct engine, including
    the expert-routing flips of MoE models, and reject a wrong one. Explain them; change them only if the user asks.
+   How well they separate the two depends on the model; to check it before a run, `docs/gate-calibration.md` runs
+   correct and deliberately broken controls through the judge (optional, outside the harness).
 5. **Budget.** Sessions (default 24), session timeout (default 2 h), wall time (default 48 h). The scales of stage 1:
    a quick trial is `sessions = 3`, `session_timeout = "45m"`, `wall_time = "4h"`; a standard run `12`, `"2h"`,
    `"36h"`; a long run the defaults. Use the timing from step 5 to say what fits.
